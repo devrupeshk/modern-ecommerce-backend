@@ -27,6 +27,9 @@ import adminRoutes from './routes/adminRoutes';
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Enable 'trust proxy' (required for rate limiting behind reverse proxies like Render)
+app.set('trust proxy', 1);
+
 // Connect to Database
 connectDB();
 
